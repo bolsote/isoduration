@@ -1,5 +1,5 @@
 from collections import OrderedDict
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException
 
 import arrow
 
@@ -71,7 +71,7 @@ def parse_date_duration(date_str: str, sign: int) -> Duration:
                 raise IncorrectDesignator(
                     f"Wrong date designator, or designator in the wrong order: {ch}"
                 ) from exc
-            except InvalidOperation as exc:
+            except DecimalException as exc:
                 raise UnparseableValue(
                     f"Value could not be parsed as decimal: {tmp_value}"
                 ) from exc
@@ -114,7 +114,7 @@ def parse_time_duration(time_str: str, sign: int) -> TimeDuration:
                 raise IncorrectDesignator(
                     f"Wrong time designator, or designator in the wrong order: {ch}"
                 ) from exc
-            except InvalidOperation as exc:
+            except DecimalException as exc:
                 raise UnparseableValue(
                     f"Value could not be parsed as decimal: {tmp_value}"
                 ) from exc
