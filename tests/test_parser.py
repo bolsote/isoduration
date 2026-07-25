@@ -367,6 +367,18 @@ def test_parse_duration(duration, date_duration, time_duration):
             exceptions.UnparseableValue,
             r"Value could not be parsed as datetime: 0003060T123005",
         ),
+        # Values whose magnitude overflows the decimal context must surface as
+        # a DurationParsingException, not a raw decimal.Overflow.
+        (
+            "P1E1000000D",
+            exceptions.UnparseableValue,
+            r"Value could not be parsed as decimal: 1E1000000",
+        ),
+        (
+            "PT1E1000000S",
+            exceptions.UnparseableValue,
+            r"Value could not be parsed as decimal: 1E1000000",
+        ),
         # InvalidFractional.
         (
             "P1.5Y2M6DT6H18M11S",
