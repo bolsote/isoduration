@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
-from typing import Iterator, Tuple
+from typing import Any, Iterator, Tuple
 
 from isoduration.formatter import format_duration
 from isoduration.operations import add
@@ -67,7 +67,7 @@ class Duration:
         if isinstance(other, Duration):
             return self.date == other.date and self.time == other.time
 
-        raise NotImplementedError
+        return NotImplemented
 
     def __iter__(self) -> Iterator[Tuple[str, Decimal]]:
         time_duration = self.time
@@ -100,15 +100,15 @@ class Duration:
         if isinstance(other, datetime):
             return add(other, self)
 
-        raise NotImplementedError
+        return NotImplemented
 
     __radd__ = __add__
 
-    def __sub__(self, other: object) -> None:
-        raise NotImplementedError
+    def __sub__(self, other: object) -> Any:
+        return NotImplemented
 
     def __rsub__(self, other: datetime) -> datetime:
         if isinstance(other, datetime):
             return -self + other
 
-        raise NotImplementedError
+        return NotImplemented
