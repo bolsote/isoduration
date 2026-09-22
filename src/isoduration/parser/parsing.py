@@ -55,6 +55,9 @@ def parse_date_duration(date_str: str, sign: int) -> Duration:
                 # PYYYYMMDDThhmmss
                 return parse_datetime_duration(date_str, sign)
 
+            if tmp_value:
+                raise UnparseableValue(f"Value has no date designator: {tmp_value}")
+
             time_idx = idx + 1
             time_str = date_str[time_idx:]
 
@@ -96,6 +99,9 @@ def parse_date_duration(date_str: str, sign: int) -> Duration:
 
         raise UnknownToken(f"Token not recognizable: {ch}")
 
+    if tmp_value:
+        raise UnparseableValue(f"Value has no date designator: {tmp_value}")
+
     return Duration(duration, TimeDuration())
 
 
@@ -133,5 +139,8 @@ def parse_time_duration(time_str: str, sign: int) -> TimeDuration:
             continue
 
         raise UnknownToken(f"Token not recognizable: {ch}")
+
+    if tmp_value:
+        raise UnparseableValue(f"Value has no time designator: {tmp_value}")
 
     return duration

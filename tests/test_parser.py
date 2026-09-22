@@ -189,7 +189,6 @@ from isoduration.types import DateDuration, Duration, TimeDuration
             TimeDuration(),
         ),
         # Leading zeroes.
-        ("PT000022.22", DateDuration(), TimeDuration()),
         (
             "PT000022.22H",
             DateDuration(),
