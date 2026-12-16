@@ -1,4 +1,5 @@
 recursive-include src *.py
+recursive-include tests *.py
 
 include CHANGELOG
 include LICENSE
