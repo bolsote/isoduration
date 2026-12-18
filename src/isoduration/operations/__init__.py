@@ -31,8 +31,13 @@ def add(start: datetime, duration: Duration) -> datetime:
     microseconds = (duration.time.seconds - seconds) * Decimal("1e6")
 
     temp = Decimal(start.microsecond) + microseconds
-    end_microsecond = mod2(temp, Decimal("1e6"))
+    end_microsecond = mod2(temp, Decimal("1e6")).to_integral_value(ROUND_HALF_UP)
     carry = quot2(temp, Decimal("1e6"))
+
+    # Rounding can carry a fractional microsecond into the next second.
+    if end_microsecond == Decimal("1e6"):
+        end_microsecond = Decimal(0)
+        carry += 1
 
     # Seconds.
     temp = Decimal(start.second) + seconds + carry

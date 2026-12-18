@@ -302,6 +302,40 @@ def test_add_datetime_duration(start, duration, end):
 @pytest.mark.parametrize(
     "start, duration, end",
     (
+        (datetime(2024, 1, 1), "PT0.9999996S", datetime(2024, 1, 1, 0, 0, 1)),
+        (datetime(2024, 1, 1), "PT0.9999995S", datetime(2024, 1, 1, 0, 0, 1)),
+        (
+            datetime(2024, 1, 1),
+            "PT0.9999994S",
+            datetime(2024, 1, 1, 0, 0, 0, 999999),
+        ),
+        (datetime(2024, 1, 1), "PT59.9999996S", datetime(2024, 1, 1, 0, 1)),
+        (
+            datetime(2024, 12, 31, 23, 59, 59),
+            "PT0.9999996S",
+            datetime(2025, 1, 1),
+        ),
+        (
+            datetime(2024, 1, 1, 0, 0, 0, 999999),
+            "PT0.0000006S",
+            datetime(2024, 1, 1, 0, 0, 1),
+        ),
+        (datetime(2024, 1, 1), "-PT0.0000004S", datetime(2024, 1, 1)),
+        (
+            datetime(2024, 1, 1),
+            "-PT0.0000006S",
+            datetime(2023, 12, 31, 23, 59, 59, 999999),
+        ),
+    ),
+)
+def test_add_datetime_duration_rounding_carry(start, duration, end):
+    assert start + parse_duration(duration) == end
+    assert parse_duration(duration) + start == end
+
+
+@pytest.mark.parametrize(
+    "start, duration, end",
+    (
         (datetime(2000, 1, 1), "P3M", datetime(1999, 10, 1)),
         (datetime(2000, 1, 1), "P6W", datetime(1999, 11, 20)),
         (datetime(2000, 2, 1), "P1Y1M", datetime(1999, 1, 1)),
